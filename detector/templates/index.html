@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">PhishShield AI</h1>
+            <p class="lead text-muted">Next-generation phishing detection powered by hybrid machine learning.</p>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h3 class="mb-4 text-center">Analyze Suspicious Email</h3>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" name="subject" id="subject"
+                                placeholder="Subject/Sender" required>
+                            <label for="subject">Email Subject or Sender</label>
+                        </div>
+                        <div class="form-floating mb-4">
+                            <textarea class="form-control" name="content" id="content" style="height: 200px"
+                                placeholder="Paste email content here" required></textarea>
+                            <label for="content">Full Email Content (including links)</label>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-primary btn-lg rounded-pill hover-lift" type="submit">
+                                <i class="fas fa-microchip me-2"></i> Run AI Analysis
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <p class="text-muted small">
+                    <i class="fas fa-shield-alt me-1"></i>
+                    Scanning for malicious patterns, domain spoofing, and link manipulation.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
